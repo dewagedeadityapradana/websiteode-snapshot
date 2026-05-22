@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<audio id="bgMusic" src="JVKE - golden hour (instrumental).mp3" loop></audio>
+
 <style>
 :root {
   --bg: #fdf6f9;
@@ -579,7 +584,7 @@ video#camera {
 <div class="music-player hidden" id="musicPlayer">
   <button class="music-toggle" id="musicToggle" onclick="toggleMusicPlayback()">▶</button>
   <div>
-    <div class="music-info">LoFi Korean Vibes 🌸</div>
+    <div class="music-info">JVKE - golden hour 🌸</div>
     <div class="music-bars" id="musicBars">
       <div class="music-bar" style="height:6px"></div>
       <div class="music-bar" style="height:10px"></div>
@@ -1049,7 +1054,6 @@ async function renderStripToCanvas() {
   return canvas.toDataURL('image/png');
 }
 
-/* FIX TYPO PARAMETER DISINI */
 function roundRect(ctx,x,y,w,h,r){
   ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
@@ -1138,39 +1142,37 @@ function toggleTheme(){
   document.getElementById('themeToggleBtn').textContent=STATE.darkMode?'☀️':'🌙';
 }
 
-let audioCtx,musicEnabled=false;
+/* ── PERBAIKAN MUSIK MP3 GOLDEN HOUR DISINI ── */
+let musicEnabled=false;
+const audioFile = document.getElementById('bgMusic');
+
 function toggleMusic(){
   musicEnabled=!musicEnabled;
   document.getElementById('musicPlayer').classList.toggle('hidden',!musicEnabled);
   if(musicEnabled&&!STATE.musicPlaying)startLoFiMusic();
+  else if(!musicEnabled)stopLoFiMusic();
 }
-function toggleMusicPlayback(){STATE.musicPlaying?stopLoFiMusic():startLoFiMusic()}
+
+function toggleMusicPlayback(){
+  STATE.musicPlaying ? stopLoFiMusic() : startLoFiMusic();
+}
+
 function startLoFiMusic(){
   try{
-    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==='suspended')audioCtx.resume();
-    STATE.musicPlaying=true;
+    STATE.musicPlaying = true;
+    audioFile.play();
     document.getElementById('musicToggle').textContent='⏸';
     document.getElementById('musicBars').classList.remove('paused');
-    playLoFiNote();STATE._musicInterval=setInterval(playLoFiNote,2200);
-  }catch(e){}
+  }catch(e){
+    console.error("Gagal memutar lagu: ", e);
+  }
 }
+
 function stopLoFiMusic(){
-  STATE.musicPlaying=false;clearInterval(STATE._musicInterval);
+  STATE.musicPlaying = false;
+  audioFile.pause();
   document.getElementById('musicToggle').textContent='▶';
   document.getElementById('musicBars').classList.add('paused');
-}
-function playLoFiNote(){
-  if(!audioCtx||!STATE.musicPlaying)return;
-  const notes=[261.63,293.66,329.63,349.23,392,440,493.88];
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
-  filter.type='lowpass';filter.frequency.value=800+Math.random()*400;
-  osc.type='triangle';osc.frequency.value=notes[Math.floor(Math.random()*notes.length)];
-  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
-  gain.gain.setValueAtTime(0,audioCtx.currentTime);
-  gain.gain.linearRampToValueAtTime(.06,audioCtx.currentTime+.1);
-  gain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+1.8);
-  osc.start();osc.stop(audioCtx.currentTime+2);
 }
 
 function showToast(msg){
