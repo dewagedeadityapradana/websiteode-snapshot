@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ SnapBoxOdee — Odee Photobox Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --bg: #fdf6f9;
+  --bg2: #fff0f6;
+  --surface: rgba(255,255,255,0.72);
+  --surface2: rgba(255,255,255,0.9);
+  --border: rgba(255,180,210,0.35);
+  --text: #2d1a2e;
+  --text2: #7a5980;
+  --accent: #e879a0;
+  --accent2: #b78bfa;
+  --accent3: #7dd3fc;
+  --neon: #f472b6;
+  --gold: #fbbf24;
+  --glass: rgba(255,255,255,0.55);
+  --shadow: 0 8px 40px rgba(232,121,160,0.18);
+  --shadow2: 0 2px 16px rgba(183,139,250,0.13);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --font: 'Nunito', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-mono: 'Space Mono', monospace;
+  --transition: cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0f0a1a;
+  --bg2: #150d24;
+  --surface: rgba(30,15,50,0.82);
+  --surface2: rgba(35,18,58,0.95);
+  --border: rgba(167,139,250,0.25);
+  --text: #f0e6ff;
+  --text2: #b39dcc;
+  --accent: #f472b6;
+  --accent2: #a78bfa;
+  --accent3: #38bdf8;
+  --glass: rgba(20,10,40,0.6);
+  --shadow: 0 8px 40px rgba(167,139,250,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+.bg-blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:blobFloat 12s ease-in-out infinite}
+.blob-1{width:600px;height:600px;background:radial-gradient(#f9a8d4,#e879a0);top:-200px;left:-200px;animation-delay:0s}
+.blob-2{width:500px;height:500px;background:radial-gradient(#c4b5fd,#8b5cf6);bottom:-100px;right:-150px;animation-delay:-4s}
+.blob-3{width:300px;height:300px;background:radial-gradient(#7dd3fc,#3b82f6);top:40%;left:60%;animation-delay:-7s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.04)}66%{transform:translate(-20px,25px) scale(.97)}}
+[data-theme="dark"] .blob{opacity:.25}
+.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);backdrop-filter:blur(24px);border-bottom:1.5px solid var(--border)}
+.logo{font-family:var(--font-display);font-size:1.5rem;color:var(--accent);display:flex;align-items:center;gap:8px;text-shadow:0 0 24px rgba(232,121,160,.4)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.15rem;transition:all .22s var(--transition);color:var(--text2)}
+.icon-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.08)}
+main{position:relative;z-index:1;padding-top:88px;min-height:100vh}
+.screen{display:none;animation:fadeIn .45s var(--transition)}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.home-hero{max-width:700px;margin:0 auto;padding:60px 24px 40px;text-align:center}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.15;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+.hero-sub{font-size:1.1rem;color:var(--text2);margin-bottom:36px;line-height:1.6}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.badge{padding:6px 16px;border-radius:100px;font-size:.78rem;font-weight:700;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);letter-spacing:.04em;text-transform:uppercase}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 38px;border-radius:100px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1.08rem;border:none;cursor:pointer;box-shadow:0 6px 30px rgba(232,121,160,.45);transition:all .25s var(--transition);font-family:var(--font)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 40px rgba(232,121,160,.55)}
+.theme-picker{padding:28px 24px;max-width:780px;margin:0 auto 24px}
+.themes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.theme-card{position:relative;border-radius:var(--radius-sm);padding:20px 12px 16px;text-align:center;cursor:pointer;border:2.5px solid transparent;transition:all .25s var(--transition);overflow:hidden}
+.theme-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.theme-card.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,121,160,.22)}
+.theme-card .theme-icon{font-size:1.8rem;margin-bottom:8px;display:block}
+.theme-card .theme-name{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.theme-korean{background:linear-gradient(145deg,#ffe4f0,#fce7ff)}
+.theme-pastel{background:linear-gradient(145deg,#e0f7fa,#fce4ec)}
+.theme-cyber{background:linear-gradient(145deg,#0d0221,#190640);color:#f472b6}
+.theme-minimal{background:#fff;border-color:#e5e7eb!important}
+.theme-birthday{background:linear-gradient(145deg,#fff9c4,#ffe0b2)}
+.theme-fairy{background:linear-gradient(145deg,#e0e7ff,#fce7ff)}
+.theme-retro{background:linear-gradient(145deg,#fffbeb,#fef3c7)}
+.theme-nature{background:linear-gradient(145deg,#ecfdf5,#d1fae5)}
+.theme-couple{background:linear-gradient(145deg,#fdf2f8,#fce7f3)}
+.theme-filmstrip{background:linear-gradient(145deg,#fff,#f8f8f8)}
+.theme-galaxy{background:radial-gradient(circle,#0a0a2e,#1a0a3e);color:#c4b5fd}
+.theme-valentine{background:linear-gradient(145deg,#fff0f0,#ffe4e4)}
+.theme-aesthetic{background:linear-gradient(145deg,#f0f4ff,#e0e8ff)}
+.frame-picker{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.frame-opt{padding:10px 20px;border-radius:100px;border:2px solid var(--border);background:var(--surface);cursor:pointer;font-weight:700;font-size:.88rem;transition:all .2s;color:var(--text2)}
+.frame-opt.active,.frame-opt:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;padding:8px 0;max-height:300px;overflow-y:auto}
+.gallery-item{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:.55;cursor:pointer;border:2.5px solid var(--border);transition:all .2s}
+.gallery-item:hover{transform:scale(1.04);border-color:var(--accent)}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-item .del-btn{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s}
+.gallery-item:hover .del-btn{opacity:1}
+
+/* ── CAMERA LAYOUT ── */
+.camera-wrap {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 600px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media(max-width:950px){
+  .camera-wrap { grid-template-columns: 1fr; max-width: 550px; }
+}
+.camera-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.camera-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  width: 100%;
+  height: 440px;
+  box-shadow: var(--shadow);
+}
+video#camera {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cam-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 20px;
+}
+.cam-frame-deco {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+}
+.cam-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+}
+.cam-corner.tl { top: 12px; left: 12px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
+.cam-corner.tr { top: 12px; right: 12px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
+.cam-corner.bl { bottom: 12px; left: 12px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
+.cam-corner.br { bottom: 12px; right: 12px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+
+.countdown-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);backdrop-filter:blur(2px);border-radius:20px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
+.countdown-overlay.show{opacity:1;pointer-events:all}
+.countdown-num{font-size:6rem;font-weight:900;font-family:var(--font-display);color:#fff;text-shadow:0 0 40px rgba(232,121,160,.9),0 0 80px rgba(232,121,160,.5);animation:countPop .6s var(--transition)}
+@keyframes countPop{from{transform:scale(2);opacity:0}to{transform:scale(1);opacity:1}}
+.flash-overlay{position:fixed;inset:0;z-index:999;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s}
+.flash-overlay.flash{opacity:.95}
+.photo-progress{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.progress-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:2px solid var(--border);transition:all .3s}
+.progress-dot.taken{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(232,121,160,.6)}
+.progress-dot.current{background:var(--accent2);border-color:var(--accent2);animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.controls-bar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn-capture{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:4px solid rgba(255,255,255,.7);cursor:pointer;box-shadow:0 0 0 6px rgba(232,121,160,.2),var(--shadow);transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.btn-capture:hover{transform:scale(1.08)}
+.btn-capture:active{transform:scale(.93)}
+.btn-capture:disabled{opacity:.5;cursor:not-allowed}
+.btn-sm{padding:10px 18px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-size:.82rem;font-weight:700;color:var(--text2);font-family:var(--font);transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-sm:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filter-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0;margin-top:10px;scrollbar-width:none}
+.filter-strip::-webkit-scrollbar{display:none}
+.filter-pill{flex-shrink:0;padding:7px 14px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--text2);transition:all .2s;white-space:nowrap}
+.filter-pill.active,.filter-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cam-sidebar{display:flex;flex-direction:column;gap:14px}
+.sidebar-card{border-radius:var(--radius-sm);padding:16px}
+.sidebar-card h4{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:12px}
+.sticker-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sticker-btn{aspect-ratio:1;border-radius:10px;background:var(--surface2);border:1.5px solid var(--border);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s;user-select:none}
+.sticker-btn:hover{transform:scale(1.15);background:var(--accent);border-color:var(--accent)}
+.text-input-wrap{display:flex;gap:6px}
+.cam-text-input{flex:1;padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:.85rem;outline:none;transition:border .2s}
+.cam-text-input:focus{border-color:var(--accent)}
+.cam-text-input::placeholder{color:var(--text2);opacity:.6}
+.mini-strip{display:flex;flex-direction:column;gap:4px}
+.mini-frame{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#1a1a2e;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#555;position:relative}
+.mini-frame img{width:100%;height:100%;object-fit:cover}
+
+/* ── REWORKED PREVIEW LAYOUT (GESER KE KIRI & FIX CUTOFF) ── */
+.preview-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;       /* Ubah grid ke flexbox agar susunan rapat ke kiri */
+  justify-content: flex-start;
+  align-items: start;
+  gap: 32px;
+}
+@media(max-width:850px){
+  .preview-wrap { flex-direction: column; align-items: center; }
+}
+.strip-stage {
+  position: relative;
+  width: 260px;
+  flex-shrink: 0;
+}
+.photostrip-wrap {
+  position: relative;
+  width: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.photostrip-inner { position: relative; }
+.sticker-layer { position: absolute; inset: 0; pointer-events: all; z-index: 20; }
+.placed-sticker {
+  position: absolute;
+  font-size: 1.8rem;
+  cursor: grab;
+  user-select: none;
+  line-height: 1;
+  transition: transform .1s;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.3));
+}
+.placed-sticker:active { cursor: grabbing; transform: scale(1.2)!important; }
+.placed-sticker .del-s {
+  display: none; position: absolute; top: -8px; right: -8px; background: red; color: #fff;
+  border-radius: 50%; width: 18px; height: 18px; font-size: .6rem; align-items: center;
+  justify-content: center; cursor: pointer; border: none;
+}
+.placed-sticker:hover .del-s { display: flex; }
+.strip-bg { padding: 14px 10px; display: flex; flex-direction: column; gap: 8px; min-height: 500px; }
+.strip-photo-frame { border-radius: 8px; overflow: hidden; flex: 1; position: relative; min-height: 90px; background: #111; }
+.strip-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.strip-header, .strip-footer { text-align: center; padding: 2px 0; font-size: .78rem; font-weight: 700; }
+.strip-date { font-size: .68rem; opacity: .7; }
+
+/* PANEL KONTROL PREVIEW */
+.preview-controls {
+  flex: 1;             /* Membuat kontrol mengisi sisa ruang secara fleksibel */
+  min-width: 300px;
+  max-width: 750px;    /* Memastikan kontrol tidak terlalu panjang atau melebar keluar layar */
+  padding: 24px;
+  align-self: start;
+}
+.preview-controls h2 {
+  font-family: var(--font-display); font-size: 1.8rem;
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* Grid tombol otomatis membungkus agar tidak terpotong */
+  gap: 12px;
+}
+.action-btn {
+  padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--surface); cursor: pointer; font-family: var(--font); font-weight: 700;
+  font-size: .85rem; color: var(--text); display: flex; flex-direction: column;
+  align-items: center; gap: 6px; transition: all .22s;
+}
+.action-btn .ab-icon { font-size: 1.4rem; }
+.action-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+.action-btn.primary-action {
+  background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; border: none;
+  grid-column: 1 / -1; font-size: .95rem; padding: 14px; flex-direction: row;
+  justify-content: center; gap: 10px; box-shadow: 0 6px 24px rgba(232,121,160,.4);
+}
+.action-btn.primary-action:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(232,121,160,.55); }
+
+#qrcode-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface2); border: 1.5px solid var(--border); max-width: 200px; }
+#qrcode-wrap p { font-size: .72rem; color: var(--text2); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+#qrcode img, #qrcode canvas { border-radius: 8px; }
+.sticker-palette-preview { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-btn { font-size: 1.4rem; cursor: pointer; width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface2); display: flex; align-items: center; justify-content: center; transition: all .2s; user-select: none; }
+.sp-btn:hover { transform: scale(1.15); background: var(--accent); }
+
+/* ── STRIP THEMES ── */
+.strip-theme-korean{background:linear-gradient(180deg,#ffb7d5,#fce7ff,#d5b7ff);font-family:'Nunito',sans-serif}
+.strip-theme-korean .strip-header{color:#c2185b}
+.strip-theme-pastel{background:linear-gradient(180deg,#b2ebf2,#f8bbd0,#e1bee7);font-family:'Nunito',sans-serif}
+.strip-theme-pastel .strip-header{color:#4db6ac}
+.strip-theme-cyber{background:linear-gradient(180deg,#0d0221,#190640,#0d0221);font-family:'Space Mono',monospace}
+.strip-theme-cyber .strip-header{color:#f472b6;text-shadow:0 0 10px #f472b6}
+.strip-theme-minimal{background:#fff;font-family:'Playfair Display',serif}
+.strip-theme-minimal .strip-header{color:#333;letter-spacing:.1em}
+.strip-theme-birthday{background:linear-gradient(180deg,#fff9c4,#ffe0b2,#fff9c4);font-family:'Nunito',sans-serif}
+.strip-theme-birthday .strip-header{color:#e65100}
+.strip-theme-fairy{background:linear-gradient(180deg,#e0e7ff,#fce7ff,#ede9fe);font-family:'Nunito',sans-serif}
+.strip-theme-fairy .strip-header{color:#7c3aed}
+.strip-theme-fairy .strip-photo-frame{border:3px solid #a5b4fc;border-radius:12px}
+.strip-theme-retro{background:linear-gradient(180deg,#fffbeb,#fef3c7,#fde68a);font-family:'Space Mono',monospace}
+.strip-theme-retro .strip-header{color:#92400e}
+.strip-theme-retro .strip-photo-frame{border:4px solid #d97706;border-radius:2px}
+.strip-theme-nature{background:linear-gradient(180deg,#ecfdf5,#d1fae5,#a7f3d0);font-family:'Nunito',sans-serif}
+.strip-theme-nature .strip-header{color:#065f46}
+.strip-theme-nature .strip-photo-frame{border:3px dashed #34d399;border-radius:10px}
+.strip-theme-couple{background:linear-gradient(180deg,#fdf2f8,#fce7f3,#fbcfe8);font-family:'Nunito',sans-serif}
+.strip-theme-couple .strip-header{color:#9d174d}
+.strip-theme-couple .strip-photo-frame{border:3px solid #fbcfe8;border-radius:12px}
+.strip-theme-filmstrip{background:#1a1a1a;font-family:'Space Mono',monospace}
+.strip-theme-filmstrip .strip-header{color:#f59e0b}
+.strip-theme-filmstrip .strip-photo-frame{border:3px solid #f59e0b;border-radius:0;margin:0 4px}
+.strip-theme-galaxy{background:radial-gradient(circle at top,#1e1b4b,#0a0a2e,#000);font-family:'Space Mono',monospace}
+.strip-theme-galaxy .strip-header{color:#c4b5fd;text-shadow:0 0 12px #a78bfa}
+.strip-theme-galaxy .strip-photo-frame{border:2px solid #4c1d95;border-radius:6px}
+.strip-theme-valentine{background:linear-gradient(180deg,#fff0f0,#ffe4e4,#fecdd3);font-family:'Nunito',sans-serif}
+.strip-theme-valentine .strip-header{color:#be123c}
+.strip-theme-valentine .strip-photo-frame{border:3px solid #fb7185;border-radius:12px}
+.strip-theme-aesthetic{background:linear-gradient(180deg,#f0f4ff,#e0e8ff,#ddd6fe);font-family:'Playfair Display',serif}
+.strip-theme-aesthetic .strip-header{color:#3730a3;letter-spacing:.08em}
+.strip-theme-aesthetic .strip-photo-frame{border:2px solid #93c5fd;border-radius:8px}
+
+.gallery-screen-wrap{max-width:900px;margin:0 auto;padding:24px}
+.gallery-screen-wrap h2{font-family:var(--font-display);font-size:2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px}
+.gallery-full-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.gfull-item{border-radius:14px;overflow:hidden;aspect-ratio:.5;cursor:pointer;border:2px solid var(--border);transition:all .22s;position:relative}
+.gfull-item:hover{transform:scale(1.04);border-color:var(--accent);box-shadow:var(--shadow2)}
+.gfull-item img{width:100%;height:100%;object-fit:cover}
+.gfull-item .gi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);opacity:0;transition:.2s;display:flex;align-items:flex-end;padding:10px}
+.gfull-item:hover .gi-overlay{opacity:1}
+.gi-overlay span{color:#fff;font-size:.72rem;font-weight:700}
+.music-player{position:fixed;bottom:20px;right:20px;z-index:90;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--border);border-radius:100px;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow2);transition:all .3s}
+.music-player.hidden{transform:translateY(80px);opacity:0;pointer-events:none}
+.music-toggle{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;color:#fff;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.music-toggle:hover{transform:scale(1.1)}
+.music-info{font-size:.72rem;color:var(--text2);font-weight:700}
+.music-bars{display:flex;align-items:flex-end;gap:2px;height:16px}
+.music-bar{width:3px;background:var(--accent);border-radius:3px;animation:musicBar 1s ease-in-out infinite}
+.music-bar:nth-child(2){animation-delay:.15s;height:10px}
+.music-bar:nth-child(3){animation-delay:.3s;height:14px}
+.music-bar:nth-child(4){animation-delay:.1s;height:8px}
+.music-bars.paused .music-bar{animation-play-state:paused}
+@keyframes musicBar{0%,100%{height:6px}50%{height:16px}}
+.section-label{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.spinner-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s}
+.spinner-overlay.hidden{opacity:0;pointer-events:none}
+.spinner{width:56px;height:56px;border-radius:50%;border:4px solid var(--border);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner-text{font-weight:700;color:var(--text2);font-size:.95rem}
+.toast-container{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{padding:12px 22px;border-radius:100px;background:var(--text);color:var(--bg);font-weight:700;font-size:.85rem;box-shadow:var(--shadow);animation:toastIn .35s var(--transition),toastOut .35s var(--transition) 2.5s forwards}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes toastOut{to{transform:translateY(-20px);opacity:0}}
+@media(max-width:600px){.themes-grid{grid-template-columns:repeat(3,1fr)}.strip-stage,.photostrip-wrap{width:220px}}
+@media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important}}
+#print-area{display:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.nav-tabs{display:flex;gap:4px;background:var(--surface);border-radius:100px;padding:4px;border:1.5px solid var(--border)}
+.nav-tab{padding:7px 16px;border-radius:100px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--text2);transition:all .22s;border:none;background:transparent;font-family:var(--font)}
+.nav-tab.active{background:var(--accent);color:#fff}
+.frame-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin-bottom:12px;scrollbar-width:none}
+.frame-tabs::-webkit-scrollbar{display:none}
+.ftab{flex-shrink:0;padding:6px 14px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-size:.72rem;font-weight:700;color:var(--text2);transition:all .2s;white-space:nowrap}
+.ftab.active,.ftab:hover{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+</style>
+</head>
+<body>
+
+<div class="spinner-overlay" id="loader">
+  <div class="spinner"></div>
+  <p class="spinner-text">✦ Loading SnapBoxOdee...</p>
+</div>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="flash-overlay" id="flashOverlay"></div>
+
+<nav class="topnav">
+  <div class="logo"><span>📸</span> SnapBoxOdee</div>
+  <div class="nav-actions">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="goScreen('home')">Home</button>
+      <button class="nav-tab" onclick="goScreen('camera')">Camera</button>
+      <button class="nav-tab" onclick="goScreen('gallery')">Gallery</button>
+    </div>
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle dark mode" id="themeToggleBtn">🌙</button>
+    <button class="icon-btn" onclick="toggleMusic()" title="Music" id="musicToggleBtn">🎵</button>
+  </div>
+</nav>
+
+<main>
+
+<div class="screen active" id="screen-home">
+  <div class="home-hero">
+    <div class="hero-title">Odee<br><em>Photobox</em> Studio ✦</div>
+    <p class="hero-sub">Snap cute strips, add stickers, pick themes — all in your browser. No app needed. 🌸</p>
+    <div class="hero-badges">
+      <span class="badge">📷 Webcam</span>
+      <span class="badge">🎨 13 Frames</span>
+      <span class="badge">✨ Stickers</span>
+      <span class="badge">🎞️ 13 Filters</span>
+      <span class="badge">⬇️ Download</span>
+      <span class="badge">🖨️ Print</span>
+    </div>
+    <button class="btn-primary" onclick="startCamera()">
+      <span>📸</span> Start Shooting!
+    </button>
+  </div>
+
+  <div class="theme-picker glass" style="max-width:780px;margin:0 auto 16px;padding:20px 24px">
+    <div class="section-label">Number of Photos</div>
+    <div class="frame-picker" id="framePickerRow">
+      <button class="frame-opt active" onclick="setFrames(2,this)">2 Photos</button>
+      <button class="frame-opt" onclick="setFrames(3,this)">3 Photos</button>
+      <button class="frame-opt" onclick="setFrames(4,this)">4 Photos ⭐</button>
+      <button class="frame-opt" onclick="setFrames(6,this)">6 Photos</button>
+    </div>
+  </div>
+
+  <div class="theme-picker glass">
+    <div class="section-label">Choose Frame Theme</div>
+    <div class="themes-grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">
+      <div class="theme-card theme-korean active" onclick="setTheme('korean',this)"><span class="theme-icon">🌸</span><div class="theme-name">Korean</div></div>
+      <div class="theme-card theme-pastel" onclick="setTheme('pastel',this)"><span class="theme-icon">🍭</span><div class="theme-name">Pastel</div></div>
+      <div class="theme-card theme-cyber" onclick="setTheme('cyber',this)"><span class="theme-icon">⚡</span><div class="theme-name" style="color:#f472b6">Cyber</div></div>
+      <div class="theme-card theme-minimal" onclick="setTheme('minimal',this)"><span class="theme-icon">🤍</span><div class="theme-name">Minimal</div></div>
+      <div class="theme-card theme-birthday" onclick="setTheme('birthday',this)"><span class="theme-icon">🎂</span><div class="theme-name">Birthday</div></div>
+      <div class="theme-card theme-fairy" onclick="setTheme('fairy',this)"><span class="theme-icon">🧚</span><div class="theme-name">Fairy</div></div>
+      <div class="theme-card theme-retro" onclick="setTheme('retro',this)"><span class="theme-icon">📽️</span><div class="theme-name">Retro Film</div></div>
+      <div class="theme-card theme-nature" onclick="setTheme('nature',this)"><span class="theme-icon">🌿</span><div class="theme-name">Nature</div></div>
+      <div class="theme-card theme-couple" onclick="setTheme('couple',this)"><span class="theme-icon">💕</span><div class="theme-name">Couple</div></div>
+      <div class="theme-card theme-filmstrip" onclick="setTheme('filmstrip',this)"><span class="theme-icon">🎞️</span><div class="theme-name">Film Strip</div></div>
+      <div class="theme-card theme-galaxy" onclick="setTheme('galaxy',this)"><span class="theme-icon">🌌</span><div class="theme-name" style="color:#c4b5fd">Galaxy</div></div>
+      <div class="theme-card theme-valentine" onclick="setTheme('valentine',this)"><span class="theme-icon">🌹</span><div class="theme-name">Valentine</div></div>
+      <div class="theme-card theme-aesthetic" onclick="setTheme('aesthetic',this)"><span class="theme-icon">🫧</span><div class="theme-name">Aesthetic</div></div>
+    </div>
+  </div>
+
+  <div class="theme-picker glass" style="max-width:780px;margin:16px auto 0">
+    <div class="section-label">Recent Photos</div>
+    <div class="gallery-grid" id="homeGallery">
+      <div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:20px;font-size:.9rem">No photos yet — start shooting! 📸</div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-camera">
+  <div class="camera-wrap">
+    <div class="camera-section">
+      <div class="camera-container" id="camContainer">
+        <video id="camera" autoplay muted playsinline></video>
+        <div class="cam-overlay">
+          <div class="cam-frame-deco"></div>
+          <div class="cam-corner tl"></div>
+          <div class="cam-corner tr"></div>
+          <div class="cam-corner bl"></div>
+          <div class="cam-corner br"></div>
+        </div>
+        <div class="countdown-overlay" id="countdownOverlay">
+          <div class="countdown-num" id="countdownNum">3</div>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <button class="filter-pill active" onclick="setFilter('none',this)">✨ Normal</button>
+        <button class="filter-pill" onclick="setFilter('vintage',this)">📷 Vintage</button>
+        <button class="filter-pill" onclick="setFilter('bw',this)">🖤 B&amp;W</button>
+        <button class="filter-pill" onclick="setFilter('pink',this)">🌸 Soft Pink</button>
+        <button class="filter-pill" onclick="setFilter('glow',this)">💫 Glow</button>
+        <button class="filter-pill" onclick="setFilter('dreamy',this)">🌙 Dreamy</button>
+        <button class="filter-pill" onclick="setFilter('y2k',this)">🍬 Y2K</button>
+        <button class="filter-pill" onclick="setFilter('aqua',this)">🌊 Aqua</button>
+        <button class="filter-pill" onclick="setFilter('sunset',this)">🔥 Sunset</button>
+        <button class="filter-pill" onclick="setFilter('matcha',this)">🍵 Matcha</button>
+        <button class="filter-pill" onclick="setFilter('glitch',this)">👾 Glitch</button>
+        <button class="filter-pill" onclick="setFilter('foggy',this)">🌫️ Foggy</button>
+        <button class="filter-pill" onclick="setFilter('lomo',this)">💜 Lomo</button>
+      </div>
+
+      <div class="photo-progress" id="photoProgress"></div>
+
+      <div class="controls-bar">
+        <button class="btn-sm" onclick="flipCamera()">🔄 Flip</button>
+        <button class="btn-capture" id="captureBtn" onclick="capturePhoto()">📸</button>
+        <button class="btn-sm" onclick="resetShoot()">🔁 Reset</button>
+      </div>
+    </div>
+
+    <div class="cam-sidebar">
+      <div class="sidebar-card glass">
+        <h4>📽 Live Strip</h4>
+        <div class="mini-strip" id="miniStrip"></div>
+      </div>
+      <div class="sidebar-card glass">
+        <h4>✨ Stickers (preview screen)</h4>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+      <div class="sidebar-card glass">
+        <h4>✏️ Custom Text</h4>
+        <div class="text-input-wrap">
+          <input type="text" class="cam-text-input" id="customTextInput" placeholder="Add your text..." maxlength="30">
+          <button class="btn-sm" onclick="setCustomText()">✓</button>
+        </div>
+        <p style="font-size:.7rem;color:var(--text2);margin-top:8px">Appears on photostrip footer</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-preview">
+  <div class="preview-wrap">
+    <div class="strip-stage">
+      <div class="photostrip-wrap" id="photostripWrap">
+        <div class="photostrip-inner" id="photostripInner">
+          <div class="strip-bg" id="stripBg"></div>
+          <div class="sticker-layer" id="stickerLayer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-controls glass">
+      <h2>Your Strip ✨</h2>
+      <p style="color:var(--text2);font-size:.88rem;margin-bottom:16px">Drag stickers, change frame & filter, then download!</p>
+
+      <div class="section-label">Add Stickers</div>
+      <div class="sticker-palette-preview" id="stickerPalettePreview"></div>
+
+      <div style="margin-top:16px"></div>
+      <div class="section-label">Change Frame</div>
+      <div class="frame-tabs" id="frameTabsRow"></div>
+
+      <div style="margin-top:8px"></div>
+      <div class="section-label">Actions</div>
+      <div class="action-grid">
+        <button class="action-btn primary-action" onclick="downloadStrip()">
+          <span class="ab-icon">⬇️</span> Download PNG
+        </button>
+        <button class="action-btn" onclick="saveToGallery()"><span class="ab-icon">🖼️</span><span>Save</span></button>
+        <button class="action-btn" onclick="printStrip()"><span class="ab-icon">🖨️</span><span>Print</span></button>
+        <button class="action-btn" onclick="shareStrip()"><span class="ab-icon">📤</span><span>Share</span></button>
+        <button class="action-btn" onclick="retake()"><span class="ab-icon">🔁</span><span>Retake</span></button>
+        <button class="action-btn" onclick="addRandomStickers()"><span class="ab-icon">🎲</span><span>Random ✨</span></button>
+      </div>
+
+      <div style="margin-top:14px"></div>
+      <div class="section-label">Scan to Open on Mobile</div>
+      <div id="qrcode-wrap">
+        <p>QR Code</p>
+        <div id="qrcode" style="min-height:120px;display:flex;align-items:center;justify-content:center"></div>
+        <p style="font-size:.65rem;color:var(--text2)">Click "Download PNG" first to generate QR</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-gallery">
+  <div class="gallery-screen-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <h2>📁 My Gallery</h2>
+      <button class="btn-sm" onclick="clearGallery()" style="color:#e879a0;border-color:#e879a0">🗑️ Clear All</button>
+    </div>
+    <div class="gallery-full-grid" id="galleryFull">
+      <div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:40px;font-size:.9rem">No saved strips yet. Shoot and save some! 📸</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="music-player hidden" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" onclick="toggleMusicPlayback()">▶</button>
+  <div>
+    <div class="music-info">LoFi Korean Vibes 🌸</div>
+    <div class="music-bars" id="musicBars">
+      <div class="music-bar" style="height:6px"></div>
+      <div class="music-bar" style="height:10px"></div>
+      <div class="music-bar" style="height:14px"></div>
+      <div class="music-bar" style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<div id="print-area"></div>
+<canvas id="compositeCanvas" style="display:none"></canvas>
+
+<script>
+const STATE = {
+  theme:'korean', frameCount:4, photos:[], filter:'none',
+  customText:'', cameraStream:null, facingMode:'user',
+  isShooting:false, stickersPlaced:[], musicPlaying:false, darkMode:false,
+};
+
+const STICKERS = ['💖','⭐','✨','🌸','🍀','🎀','🦋','🌙','☁️','🫧',
+  '🌈','🍓','🎵','🎲','🌺','💫','🍒','🫶','😻','🐱',
+  '🎁','🎉','🌻','🦄','💝','🍰','🌟','🫐','🌷','🤍'];
+
+const THEME_CONFIG = {
+  korean:    { header:'✦ SnapBox ✦',         footer:'사진관 • Korean Studio',  emoji:'🌸' },
+  pastel:    { header:'🍭 cute pics 🍭',      footer:'pastel studio ☁️',      emoji:'🍭' },
+  cyber:     { header:'▶ SNAPBOX.EXE ◀',     footer:'CYBER_STUDIO_v1.0',       emoji:'⚡' },
+  minimal:   { header:'S N A P B O X',        footer:'STUDIO PHOTOGRAPHY',      emoji:'🤍' },
+  birthday:  { header:'🎂 Happy Birthday! 🎂', footer:'party booth • celebrate!', emoji:'🎂' },
+  fairy:     { header:'✧ Fairy Tales ✧',     footer:'magical moments 🧚',       emoji:'🧚' },
+  retro:     { header:'[ RETRO FILM ]',       footer:'shot on 35mm • analog',    emoji:'📽️' },
+  nature:    { header:'🌿 Into Nature 🌿',    footer:'earth & bloom studio',     emoji:'🌿' },
+  couple:    { header:'💕 Our Story 💕',      footer:'best moments together',    emoji:'💕' },
+  filmstrip: { header:'▌FILM STRIP▐',        footer:'FRAME BY FRAME • 2025',    emoji:'🎞️' },
+  galaxy:    { header:'✦ GALAXY BOOTH ✦',    footer:'somewhere in the cosmos',  emoji:'🌌' },
+  valentine: { header:'🌹 With Love 🌹',     footer:'forever & always ♡',       emoji:'🌹' },
+  aesthetic: { header:'aesthetic ✦ vibes',   footer:'curated moments • studio', emoji:'🫧' },
+};
+
+const FILTER_CANVAS_MAP = {
+  none:'none',
+  vintage:'sepia(0.6) contrast(1.1) brightness(0.95) saturate(0.8)',
+  bw:'grayscale(1) contrast(1.15)',
+  pink:'saturate(1.3) hue-rotate(-20deg) brightness(1.05)',
+  glow:'brightness(1.1) contrast(1.05)',
+  dreamy:'brightness(1.08) saturate(1.2) hue-rotate(10deg)',
+  y2k:'saturate(1.8) contrast(1.15) brightness(1.1) hue-rotate(-10deg)',
+  aqua:'saturate(1.4) hue-rotate(150deg) brightness(1.05) contrast(1.1)',
+  sunset:'sepia(0.35) saturate(1.6) hue-rotate(-25deg) brightness(1.08) contrast(1.05)',
+  matcha:'saturate(1.2) hue-rotate(80deg) brightness(1.05) contrast(0.95)',
+  glitch:'saturate(2) contrast(1.3) hue-rotate(180deg) brightness(0.9)',
+  foggy:'brightness(1.1) contrast(0.8) saturate(0.7)',
+  lomo:'contrast(1.4) saturate(1.5) brightness(0.85)',
+};
+
+const BG_MAP = {
+  korean:    ['#ffb7d5','#fce7ff','#d5b7ff'],
+  pastel:    ['#b2ebf2','#f8bbd0','#e1bee7'],
+  cyber:     ['#0d0221','#190640','#0d0221'],
+  minimal:   ['#fff','#f5f5f5','#fff'],
+  birthday:  ['#fff9c4','#ffe0b2','#fff9c4'],
+  fairy:     ['#e0e7ff','#fce7ff','#ede9fe'],
+  retro:     ['#fffbeb','#fef3c7','#fde68a'],
+  nature:    ['#ecfdf5','#d1fae5','#a7f3d0'],
+  couple:    ['#fdf2f8','#fce7f3','#fbcfe8'],
+  filmstrip: ['#1a1a1a','#2a2a2a','#1a1a1a'],
+  galaxy:    ['#1e1b4b','#0a0a2e','#000'],
+  valentine: ['#fff0f0','#ffe4e4','#fecdd3'],
+  aesthetic: ['#f0f4ff','#e0e8ff','#ddd6fe'],
+};
+
+const HEADER_COLORS = {
+  korean:'#c2185b', pastel:'#4db6ac', cyber:'#f472b6', minimal:'#333',
+  birthday:'#e65100', fairy:'#7c3aed', retro:'#92400e', nature:'#065f46',
+  couple:'#9d174d', filmstrip:'#f59e0b', galaxy:'#c4b5fd', valentine:'#be123c',
+  aesthetic:'#3730a3',
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200);
+  buildStickerGrids();
+  buildFrameTabs();
+  loadGallery();
+  updateProgressDots();
+});
+
+function goScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i) =>
+    t.classList.toggle('active', ['home','camera','gallery'][i] === name));
+  if (name === 'gallery') renderFullGallery();
+  if (name === 'home') renderHomeGallery();
+}
+
+function buildFrameTabs() {
+  const row = document.getElementById('frameTabsRow');
+  row.innerHTML = '';
+  Object.entries(THEME_CONFIG).forEach(([key, cfg]) => {
+    const btn = document.createElement('button');
+    btn.className = 'ftab' + (key === STATE.theme ? ' active' : '');
+    btn.textContent = cfg.emoji + ' ' + key.charAt(0).toUpperCase() + key.slice(1);
+    btn.onclick = () => {
+      document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyTheme(key);
+    };
+    row.appendChild(btn);
+  });
+}
+
+async function startCamera() {
+  goScreen('camera');
+  await initCamera();
+  buildMiniStrip();
+  updateProgressDots();
+}
+
+async function initCamera() {
+  if (STATE.cameraStream) STATE.cameraStream.getTracks().forEach(t => t.stop());
+  try {
+    STATE.cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: STATE.facingMode, width:{ideal:1280}, height:{ideal:720} },
+      audio: false
+    });
+    document.getElementById('camera').srcObject = STATE.cameraStream;
+  } catch(e) { showToast('❌ Camera access denied. Please allow camera.'); }
+}
+
+function flipCamera() {
+  STATE.facingMode = STATE.facingMode === 'user' ? 'environment' : 'user';
+  initCamera();
+}
+
+function setFilter(f, el) {
+  STATE.filter = f;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const video = document.getElementById('camera');
+  video.className = 'filter-' + f;
+}
+
+async function capturePhoto() {
+  if (STATE.isShooting) return;
+  if (STATE.photos.length >= STATE.frameCount) {
+    showToast('All frames taken! 🎉'); goToPreview(); return;
+  }
+  STATE.isShooting = true;
+  document.getElementById('captureBtn').disabled = true;
+  await countdown();
+  doCapture();
+  document.getElementById('captureBtn').disabled = false;
+  STATE.isShooting = false;
+  if (STATE.photos.length >= STATE.frameCount) {
+    setTimeout(() => { showToast('✨ All photos taken!'); goToPreview(); }, 600);
+  }
+}
+
+function countdown() {
+  return new Promise(resolve => {
+    const overlay = document.getElementById('countdownOverlay');
+    const num = document.getElementById('countdownNum');
+    let count = 3;
+    overlay.classList.add('show');
+    num.textContent = count;
+    const iv = setInterval(() => {
+      count--;
+      if (count <= 0) { clearInterval(iv); overlay.classList.remove('show'); resolve(); }
+      else {
+        num.textContent = count;
+        num.style.animation = 'none'; num.offsetHeight;
+        num.style.animation = 'countPop .6s cubic-bezier(.4,0,.2,1)';
+      }
+    }, 800);
+  });
+}
+
+function doCapture() {
+  const video = document.getElementById('camera');
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  const ctx = canvas.getContext('2d');
+  const cf = FILTER_CANVAS_MAP[STATE.filter] || 'none';
+  if (cf !== 'none') ctx.filter = cf;
+  if (STATE.facingMode === 'user') { ctx.translate(canvas.width,0); ctx.scale(-1,1); }
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  STATE.photos.push(canvas.toDataURL('image/jpeg', .92));
+  doFlash(); playShutter();
+  updateProgressDots(); buildMiniStrip();
+}
+
+function doFlash() {
+  const fl = document.getElementById('flashOverlay');
+  fl.classList.add('flash');
+  setTimeout(() => fl.classList.remove('flash'), 180);
+}
+
+function playShutter() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(1800, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime+.08);
+    gain.gain.setValueAtTime(.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+.12);
+    osc.start(); osc.stop(ctx.currentTime+.12);
+  } catch(e) {}
+}
+
+function updateProgressDots() {
+  const c = document.getElementById('photoProgress');
+  c.innerHTML = '';
+  for (let i = 0; i < STATE.frameCount; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot';
+    if (i < STATE.photos.length) d.classList.add('taken');
+    else if (i === STATE.photos.length) d.classList.add('current');
+    c.appendChild(d);
+  }
+}
+
+function buildMiniStrip() {
+  const c = document.getElementById('miniStrip');
+  c.innerHTML = '';
+  for (let i = 0; i < STATE.frameCount; i++) {
+    const f = document.createElement('div');
+    f.className = 'mini-frame';
+    if (STATE.photos[i]) {
+      const img = document.createElement('img'); img.src = STATE.photos[i]; f.appendChild(img);
+    } else { f.textContent = `${i+1}`; }
+    c.appendChild(f);
+  }
+}
+
+function resetShoot() {
+  STATE.photos = []; buildMiniStrip(); updateProgressDots();
+  showToast('🔁 Reset! Ready to shoot again');
+}
+
+function setTheme(name, el) {
+  STATE.theme = name;
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setFrames(n, el) {
+  STATE.frameCount = n; STATE.photos = [];
+  document.querySelectorAll('.frame-opt').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  updateProgressDots(); buildMiniStrip();
+}
+
+function setCustomText() {
+  STATE.customText = document.getElementById('customTextInput').value;
+  showToast('✏️ Text set!');
+}
+
+function goToPreview() {
+  if (!STATE.photos.length) { showToast('Take some photos first! 📸'); return; }
+  buildPhotostrip();
+  buildFrameTabs();
+  goScreen('preview');
+  if (STATE.cameraStream) { STATE.cameraStream.getTracks().forEach(t => t.stop()); STATE.cameraStream = null; }
+}
+
+function buildPhotostrip(theme) {
+  const t = theme || STATE.theme;
+  const cfg = THEME_CONFIG[t];
+  const stripBg = document.getElementById('stripBg');
+  const stickerLayer = document.getElementById('stickerLayer');
+  stickerLayer.innerHTML = '';
+  STATE.stickersPlaced = [];
+  stripBg.className = `strip-bg strip-theme-${t}`;
+  stripBg.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.className = 'strip-header';
+  header.innerHTML = `<div>${cfg.header}</div>`;
+  stripBg.appendChild(header);
+
+  STATE.photos.forEach(src => {
+    const frame = document.createElement('div');
+    frame.className = 'strip-photo-frame';
+    const img = document.createElement('img'); img.src = src;
+    frame.appendChild(img); stripBg.appendChild(frame);
+  });
+
+  for (let i = STATE.photos.length; i < STATE.frameCount; i++) {
+    const frame = document.createElement('div');
+    frame.className = 'strip-photo-frame';
+    frame.style.cssText = 'background:#f5f5f5;position:relative';
+    frame.innerHTML = '<span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#aaa;font-size:1.5rem">📷</span>';
+    stripBg.appendChild(frame);
+  }
+
+  const footer = document.createElement('div');
+  footer.className = 'strip-footer';
+  const dateStr = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  footer.innerHTML = `<div>${STATE.customText || cfg.footer}</div><div class="strip-date">${dateStr}</div>`;
+  stripBg.appendChild(footer);
+}
+
+function applyTheme(t) {
+  STATE.theme = t;
+  buildPhotostrip(t);
+}
+
+function retake() {
+  STATE.photos = []; STATE.stickersPlaced = []; startCamera();
+}
+
+function buildStickerGrids() {
+  ['stickerGrid','stickerPalettePreview'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    STICKERS.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = id === 'stickerGrid' ? 'sticker-btn' : 'sp-btn';
+      btn.textContent = s;
+      btn.onclick = id === 'stickerGrid'
+        ? () => showToast('Go to preview to add stickers! 😊')
+        : () => placeStickerOnStrip(s);
+      el.appendChild(btn);
+    });
+  });
+}
+
+function placeStickerOnStrip(emoji) {
+  const layer = document.getElementById('stickerLayer');
+  const el = document.createElement('div');
+  el.className = 'placed-sticker';
+  el.innerHTML = `${emoji}<button class="del-s" onclick="this.parentElement.remove()">✕</button>`;
+  el.style.left = (10 + Math.random()*80) + '%';
+  el.style.top  = (10 + Math.random()*80) + '%';
+  el.style.fontSize = (1.5 + Math.random()*.8) + 'rem';
+  el.style.transform = `rotate(${(Math.random()-.5)*30}deg)`;
+  makeDraggable(el, layer);
+  layer.appendChild(el);
+}
+
+function addRandomStickers() {
+  const count = 3 + Math.floor(Math.random()*4);
+  for (let i = 0; i < count; i++)
+    placeStickerOnStrip(STICKERS[Math.floor(Math.random()*STICKERS.length)]);
+  showToast('🎲 Random stickers added!');
+}
+
+function makeDraggable(el, container) {
+  const drag = (startX, startY, startL, startT, getX, getY, addMove, addEnd, removeMove, removeEnd) => {
+    const rect = container.getBoundingClientRect();
+    const onMove = e => {
+      const dx = ((getX(e)-startX)/rect.width)*100;
+      const dy = ((getY(e)-startY)/rect.height)*100;
+      el.style.left = Math.max(0,Math.min(90,startL+dx))+'%';
+      el.style.top  = Math.max(0,Math.min(90,startT+dy))+'%';
+    };
+    const onEnd = () => { removeMove(onMove); removeEnd(onEnd); };
+    addMove(onMove); addEnd(onEnd);
+  };
+  el.addEventListener('mousedown', e => {
+    if (e.target.classList.contains('del-s')) return;
+    e.preventDefault();
+    drag(e.clientX,e.clientY,parseFloat(el.style.left),parseFloat(el.style.top),
+      e=>e.clientX, e=>e.clientY,
+      f=>window.addEventListener('mousemove',f),
+      f=>window.addEventListener('mouseup',f),
+      f=>window.removeEventListener('mousemove',f),
+      f=>window.removeEventListener('mouseup',f));
+  });
+  el.addEventListener('touchstart', e => {
+    if (e.target.classList.contains('del-s')) return;
+    e.preventDefault();
+    const t0 = e.touches[0];
+    drag(t0.clientX,t0.clientY,parseFloat(el.style.left),parseFloat(el.style.top),
+      e=>e.touches[0].clientX, e=>e.touches[0].clientY,
+      f=>el.addEventListener('touchmove',f,{passive:false}),
+      f=>el.addEventListener('touchend',f),
+      f=>el.removeEventListener('touchmove',f),
+      f=>el.removeEventListener('touchend',f));
+  },{passive:false});
+}
+
+async function downloadStrip() {
+  showToast('⏳ Generating image...');
+  try {
+    const dataURL = await renderStripToCanvas();
+    const a = document.createElement('a');
+    a.href = dataURL; a.download = `snapboxodee-${Date.now()}.png`; a.click();
+    showToast('✅ Downloaded!');
+    generateQR(dataURL);
+  } catch(e) { showToast('❌ Download failed.'); console.error(e); }
+}
+
+async function renderStripToCanvas() {
+  const W = 520, photoH = 300, gap = 12, padX = 28, padY = 28, headerH = 60, footerH = 56;
+  const H = padY + headerH + (photoH+gap)*STATE.frameCount + footerH + padY;
+  const canvas = document.getElementById('compositeCanvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const cfg = THEME_CONFIG[STATE.theme];
+  const colors = BG_MAP[STATE.theme];
+
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0, colors[0]);
+  grad.addColorStop(.5, colors[1]);
+  grad.addColorStop(1, colors[2]);
+  ctx.fillStyle = grad;
+  roundRect(ctx,0,0,W,H,16); ctx.fill();
+
+  const hColor = HEADER_COLORS[STATE.theme];
+  ctx.fillStyle = hColor;
+  ctx.font = '800 18px Nunito, sans-serif';
+  ctx.textAlign = 'center';
+  if (STATE.theme==='cyber'||STATE.theme==='galaxy') { ctx.shadowBlur=12; ctx.shadowColor=hColor; }
+  ctx.fillText(cfg.header, W/2, padY+36);
+  ctx.shadowBlur = 0;
+
+  const photoW = W - padX*2;
+  for (let i = 0; i < STATE.frameCount; i++) {
+    const y = padY + headerH + i*(photoH+gap);
+    if (STATE.photos[i]) {
+      await new Promise(res => {
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          roundRect(ctx, padX, y, photoW, photoH, 8); ctx.clip();
+          const ia = img.width/img.height, fa = photoW/photoH;
+          let sx=0,sy=0,sw=img.width,sh=img.height;
+          if (ia>fa){sw=img.height*fa;sx=(img.width-sw)/2}
+          else{sh=img.width/fa;sy=(img.height-sh)/2}
+          ctx.drawImage(img,sx,sy,sw,sh,padX,y,photoW,photoH);
+          ctx.restore(); res();
+        };
+        img.src = STATE.photos[i];
+      });
+    } else {
+      ctx.fillStyle='rgba(0,0,0,.08)';
+      roundRect(ctx,padX,y,photoW,photoH,8); ctx.fill();
+    }
+  }
+
+  const stickerLayer = document.getElementById('stickerLayer');
+  stickerLayer.querySelectorAll('.placed-sticker').forEach(s => {
+    const lp = parseFloat(s.style.left)/100, tp = parseFloat(s.style.top)/100;
+    const sx = lp*W, sy = tp*H;
+    const em = s.textContent.replace('✕','').trim();
+    const fs = parseFloat(s.style.fontSize||'1.8')*24;
+    const angle = parseFloat((s.style.transform||'rotate(0deg)').replace(/[^0-9.\-]/g,'')||'0')*Math.PI/180;
+    ctx.save(); ctx.translate(sx,sy); ctx.rotate(angle);
+    ctx.font=`${fs}px sans-serif`; ctx.textAlign='left';
+    ctx.fillText(em,0,fs); ctx.restore();
+  });
+
+  const footerY = padY + headerH + STATE.frameCount*(photoH+gap);
+  ctx.fillStyle = hColor;
+  ctx.font='800 16px Nunito,sans-serif'; ctx.textAlign='center';
+  ctx.fillText(STATE.customText||cfg.footer, W/2, footerY+26);
+  ctx.globalAlpha=.6; ctx.font='500 13px Nunito,sans-serif';
+  ctx.fillText(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), W/2, footerY+46);
+  ctx.globalAlpha=1;
+
+  return canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y+x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+
+function saveToGallery() {
+  renderStripToCanvas().then(dataURL => {
+    const g = JSON.parse(localStorage.getItem('snapbox_gallery')||'[]');
+    g.unshift({dataURL,date:Date.now(),theme:STATE.theme});
+    if (g.length>50) g.pop();
+    localStorage.setItem('snapbox_gallery',JSON.stringify(g));
+    showToast('🖼️ Saved to gallery!'); renderHomeGallery();
+  });
+}
+function loadGallery(){renderHomeGallery()}
+function renderHomeGallery(){
+  const c=document.getElementById('homeGallery');
+  const g=JSON.parse(localStorage.getItem('snapbox_gallery')||'[]');
+  if(!g.length){c.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:20px;font-size:.9rem">No photos yet — start shooting! 📸</div>';return;}
+  c.innerHTML='';
+  g.slice(0,8).forEach((item,i)=>{
+    const d=document.createElement('div');d.className='gallery-item';
+    d.innerHTML=`<img src="${item.dataURL}" alt="Strip ${i+1}"><button class="del-btn" onclick="deleteGalleryItem(${i},event)">✕</button>`;
+    d.addEventListener('click',()=>viewGalleryItem(item.dataURL));c.appendChild(d);
+  });
+}
+function renderFullGallery(){
+  const c=document.getElementById('galleryFull');
+  const g=JSON.parse(localStorage.getItem('snapbox_gallery')||'[]');
+  if(!g.length){c.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:40px;font-size:.9rem">No saved strips yet. Shoot and save some! 📸</div>';return;}
+  c.innerHTML='';
+  g.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='gfull-item';
+    d.innerHTML=`<img src="${item.dataURL}" alt="Strip"><div class="gi-overlay"><span>View &amp; Download</span></div>`;
+    d.addEventListener('click',()=>viewGalleryItem(item.dataURL));c.appendChild(d);
+  });
+}
+function viewGalleryItem(dataURL){
+  const a=document.createElement('a');a.href=dataURL;a.download=`snapboxodee-${Date.now()}.png`;a.click();
+}
+function deleteGalleryItem(i,e){
+  e.stopPropagation();
+  const g=JSON.parse(localStorage.getItem('snapbox_gallery')||'[]');
+  g.splice(i,1);localStorage.setItem('snapbox_gallery',JSON.stringify(g));renderHomeGallery();
+}
+function clearGallery(){
+  if(!confirm('Clear all saved photos?'))return;
+  localStorage.removeItem('snapbox_gallery');renderFullGallery();renderHomeGallery();showToast('🗑️ Gallery cleared');
+}
+
+function printStrip(){
+  renderStripToCanvas().then(dataURL=>{
+    const w=window.open('');
+    w.document.write(`<html><head><title>Print</title><style>body{margin:0;display:flex;justify-content:center}img{max-height:100vh}</style></head><body><img src="${dataURL}"></body></html>`);
+    w.document.close();w.focus();setTimeout(()=>w.print(),500);
+  });
+}
+async function shareStrip(){
+  if(!navigator.share){showToast('📤 Sharing not supported here');return;}
+  const dataURL=await renderStripToCanvas();
+  const blob=await(await fetch(dataURL)).blob();
+  const file=new File([blob],'snapboxodee.png',{type:'image/png'});
+  try{await navigator.share({files:[file],title:'My SnapBoxOdee Strip 📸'});}
+  catch(e){showToast('Share cancelled');}
+}
+
+let _currentBlobURL=null;
+function generateQR(dataURL){
+  const container=document.getElementById('qrcode');
+  const statusEl=document.querySelector('#qrcode-wrap p:last-child');
+  container.innerHTML='';
+  if(_currentBlobURL){URL.revokeObjectURL(_currentBlobURL);_currentBlobURL=null;}
+  try{
+    const bs=atob(dataURL.split(',')[1]),mt=dataURL.split(',')[0].split(':')[1].split(';')[0];
+    const ab=new ArrayBuffer(bs.length),ia=new Uint8Array(ab);
+    for(let i=0;i<bs.length;i++)ia[i]=bs.charCodeAt(i);
+    _currentBlobURL=URL.createObjectURL(new Blob([ab],{type:mt}));
+    new QRCode(container,{text:_currentBlobURL,width:120,height:120,colorDark:'#2d1a2e',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+    statusEl.textContent='✅ Scan QR to open on mobile';statusEl.style.color='var(--accent)';
+  }catch(e){statusEl.textContent='⚠️ QR unavailable — use Download button';}
+}
+
+function toggleTheme(){
+  STATE.darkMode=!STATE.darkMode;
+  document.documentElement.setAttribute('data-theme',STATE.darkMode?'dark':'light');
+  document.getElementById('themeToggleBtn').textContent=STATE.darkMode?'☀️':'🌙';
+}
+
+let audioCtx,musicEnabled=false;
+function toggleMusic(){
+  musicEnabled=!musicEnabled;
+  document.getElementById('musicPlayer').classList.toggle('hidden',!musicEnabled);
+  if(musicEnabled&&!STATE.musicPlaying)startLoFiMusic();
+}
+function toggleMusicPlayback(){STATE.musicPlaying?stopLoFiMusic():startLoFiMusic()}
+function startLoFiMusic(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    STATE.musicPlaying=true;
+    document.getElementById('musicToggle').textContent='⏸';
+    document.getElementById('musicBars').classList.remove('paused');
+    playLoFiNote();STATE._musicInterval=setInterval(playLoFiNote,2200);
+  }catch(e){}
+}
+function stopLoFiMusic(){
+  STATE.musicPlaying=false;clearInterval(STATE._musicInterval);
+  document.getElementById('musicToggle').textContent='▶';
+  document.getElementById('musicBars').classList.add('paused');
+}
+function playLoFiNote(){
+  if(!audioCtx||!STATE.musicPlaying)return;
+  const notes=[261.63,293.66,329.63,349.23,392,440,493.88];
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.value=800+Math.random()*400;
+  osc.type='triangle';osc.frequency.value=notes[Math.floor(Math.random()*notes.length)];
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0,audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(.06,audioCtx.currentTime+.1);
+  gain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+1.8);
+  osc.start();osc.stop(audioCtx.currentTime+2);
+}
+
+function showToast(msg){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  c.appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+</script>
+</body>
+</html>
