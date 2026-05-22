@@ -197,12 +197,12 @@ video#camera {
 .mini-frame{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#1a1a2e;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#555;position:relative}
 .mini-frame img{width:100%;height:100%;object-fit:cover}
 
-/* ── REWORKED PREVIEW LAYOUT (GESER KE KIRI & FIX CUTOFF) ── */
+/* ── PREVIEW LAYOUT ── */
 .preview-wrap {
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
-  display: flex;       /* Ubah grid ke flexbox agar susunan rapat ke kiri */
+  display: flex;       
   justify-content: flex-start;
   align-items: start;
   gap: 32px;
@@ -246,11 +246,10 @@ video#camera {
 .strip-header, .strip-footer { text-align: center; padding: 2px 0; font-size: .78rem; font-weight: 700; }
 .strip-date { font-size: .68rem; opacity: .7; }
 
-/* PANEL KONTROL PREVIEW */
 .preview-controls {
-  flex: 1;             /* Membuat kontrol mengisi sisa ruang secara fleksibel */
+  flex: 1;             
   min-width: 300px;
-  max-width: 750px;    /* Memastikan kontrol tidak terlalu panjang atau melebar keluar layar */
+  max-width: 750px;    
   padding: 24px;
   align-self: start;
 }
@@ -261,7 +260,7 @@ video#camera {
 }
 .action-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* Grid tombol otomatis membungkus agar tidak terpotong */
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
   gap: 12px;
 }
 .action-btn {
@@ -289,7 +288,7 @@ video#camera {
 /* ── STRIP THEMES ── */
 .strip-theme-korean{background:linear-gradient(180deg,#ffb7d5,#fce7ff,#d5b7ff);font-family:'Nunito',sans-serif}
 .strip-theme-korean .strip-header{color:#c2185b}
-.strip-theme-pastel{background:linear-gradient(180deg,#b2ebf2,#f8bbd0,#e1bee7);font-family:'Nunito',sans-serif}
+.strip-theme-pastel{background:gradient(180deg,#b2ebf2,#f8bbd0,#e1bee7);font-family:'Nunito',sans-serif}
 .strip-theme-pastel .strip-header{color:#4db6ac}
 .strip-theme-cyber{background:linear-gradient(180deg,#0d0221,#190640,#0d0221);font-family:'Space Mono',monospace}
 .strip-theme-cyber .strip-header{color:#f472b6;text-shadow:0 0 10px #f472b6}
@@ -1050,8 +1049,9 @@ async function renderStripToCanvas() {
   return canvas.toDataURL('image/png');
 }
 
+/* FIX TYPO PARAMETER DISINI */
 function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y+x+w,y+h,r);
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
 
